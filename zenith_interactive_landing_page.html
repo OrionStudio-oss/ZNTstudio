@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenith Interactive — Aplicativos, Sistemas e Jogos sob Medida</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tipografia Limpa e Moderna: Inter + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        ink: '#0F1115',
+                        paper: '#FFFFFF',
+                        pearl: '#F7F8FA',
+                        hairline: '#E6E8EC',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base branca, limpa e acolhedora */
+        body {
+            background-color: #FFFFFF;
+            color: #0F1115;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* Barra de progresso sutil no topo */
+        #scroll-progress {
+            transform-origin: left;
+            transform: scaleX(0);
+            transition: transform 0.08s linear;
+        }
+
+        /* Animação editorial de entrada do Hero */
+        .mask-reveal {
+            overflow: hidden;
+            display: block;
+        }
+        .mask-reveal > span {
+            display: block;
+            transform: translateY(105%);
+            opacity: 0;
+            animation: maskUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .mask-delay-1 > span { animation-delay: 0.08s; }
+        .mask-delay-2 > span { animation-delay: 0.18s; }
+        .mask-delay-3 > span { animation-delay: 0.28s; }
+
+        @keyframes maskUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Entrada da logo monumental */
+        .hero-logo-enter {
+            opacity: 0;
+            transform: scale(0.96) translateY(16px);
+            animation: logoArrive 1s cubic-bezier(0.16, 1, 0.3, 1) 0.14s forwards;
+        }
+        @keyframes logoArrive {
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Tilt 3D suave na logo */
+        #logo-card {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+
+        /* Elevação suave nos cards de apps */
+        .project-card {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 22px 45px -20px rgba(15, 17, 21, 0.12);
+        }
+
+        /* Drawer lateral do Configurador WhatsApp */
+        .drawer-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .drawer-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .drawer-panel {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .drawer-backdrop.open .drawer-panel {
+            transform: translateX(0);
+        }
+
+        /* Chips interativos */
+        .chip-btn {
+            transition: all 0.2s ease;
+        }
+        .chip-btn.active {
+            background-color: #0F1115;
+            color: #FFFFFF;
+            border-color: #0F1115;
+        }
+
+        /* Pulso de status ao vivo */
+        @keyframes livePulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.85); }
+        }
+        .status-live {
+            animation: livePulse 2s ease-in-out infinite;
+        }
+
+        /* Padrão de grade suave para o fundo do Hero */
+        .soft-grid {
+            background-size: 44px 44px;
+            background-image:
+                linear-gradient(to right, rgba(15, 17, 21, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 17, 21, 0.03) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="font-sans selection:bg-ink selection:text-white">
+
+    <!-- Barra de Progresso de Leitura -->
+    <div class="fixed top-0 left-0 right-0 h-[2px] z-50 bg-transparent pointer-events-none">
+        <div id="scroll-progress" class="h-full bg-ink w-full"></div>
+    </div>
+
+    <!-- ==================== HEADER LIMPO & CONVIDATIVO ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-white/85 backdrop-blur-md border-b border-hairline">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+            <!-- Marca -->
+            <a href="#" class="flex items-center gap-3 group">
+                <img
+                    src="https://mcmghgvdbzzzvmmowtmm.supabase.co/storage/v1/object/public/zntcloud/Gemini_Generated_Image_5chedn5chedn5che.jpeg"
+                    alt="Zenith Interactive"
+                    onerror="this.onerror=null; this.src='https://placehold.co/64x64/0F1115/FFFFFF?text=Z';"
+                    class="w-8 h-8 rounded-lg object-cover border border-hairline transition-transform duration-300 group-hover:scale-95"
+                >
+                <span class="text-sm font-semibold tracking-[-0.02em] uppercase text-ink">Zenith Interactive</span>
+            </a>
+
+            <!-- Navegação Desktop -->
+            <nav class="hidden md:flex items-center gap-8 text-xs font-medium text-zinc-500">
+                <a href="#apps" class="hover:text-ink transition-colors">Nossos Apps</a>
+                <a href="#plataformas" class="hover:text-ink transition-colors">Plataformas</a>
+                <a href="#processo" class="hover:text-ink transition-colors">Como Funciona</a>
+                <a href="#imaginar" class="hover:text-ink transition-colors">Sua Ideia</a>
+            </nav>
+
+            <!-- Ações -->
+            <div class="flex items-center gap-3">
+                <span id="studio-clock" class="hidden lg:inline-flex items-center gap-1.5 text-[11px] font-mono text-zinc-400">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    BH — 00:00
+                </span>
+                <button onclick="openDrawer()" class="px-4 py-2 rounded-full bg-ink text-white text-xs font-medium hover:bg-zinc-800 transition-colors shadow-sm">
+                    Tirar Ideia do Papel
+                </button>
+                <button onclick="toggleMobileNav()" aria-label="Abrir menu" class="md:hidden w-9 h-9 rounded-full border border-hairline flex items-center justify-center text-ink">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 17h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-nav" class="hidden md:hidden border-t border-hairline bg-white px-5 py-4 space-y-3 text-sm font-medium text-zinc-600">
+            <a href="#apps" onclick="toggleMobileNav()" class="block py-1.5 hover:text-ink">Nossos Apps</a>
+            <a href="#plataformas" onclick="toggleMobileNav()" class="block py-1.5 hover:text-ink">Plataformas</a>
+            <a href="#processo" onclick="toggleMobileNav()" class="block py-1.5 hover:text-ink">Como Funciona</a>
+            <a href="#imaginar" onclick="toggleMobileNav()" class="block py-1.5 hover:text-ink">Sua Ideia</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO CONVERSIVO + LOGO MONUMENTAL ==================== -->
+    <section class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 px-5 sm:px-8 border-b border-hairline soft-grid overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
+
+            <!-- Coluna Esquerda: Mensagem Convidativa e Confiante -->
+            <div class="lg:col-span-6 space-y-7">
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-hairline shadow-xs text-[11px] font-medium text-zinc-600">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 status-live"></span>
+                    <span>Estúdio em Belo Horizonte, MG • Atendimento para todo o Brasil</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl xl:text-[62px] font-semibold tracking-[-0.035em] leading-[1.05] text-ink">
+                    <span class="mask-reveal"><span>Imagine o seu projeto.</span></span>
+                    <span class="mask-reveal mask-delay-1"><span>A gente transforma em</span></span>
+                    <span class="mask-reveal mask-delay-2"><span class="text-zinc-400">produto real.</span></span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-zinc-600 max-w-xl leading-relaxed font-normal">
+                    Na <strong class="font-semibold text-ink">Zenith Interactive</strong>, você não precisa chegar com tudo pronto. Desenhamos e construímos <strong class="font-medium text-ink">Apps Android, PWAs, sistemas sob medida e jogos em Unity</strong> — com acompanhamento próximo do rascunho até a publicação na Google Play Store.
+                </p>
+
+                <!-- CTAs Principais -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+                    <button onclick="openDrawer()" class="px-7 py-4 rounded-full bg-ink text-white text-sm font-medium hover:bg-zinc-800 transition-all shadow-lg shadow-ink/10 flex items-center justify-center gap-2.5">
+                        <span>Montar Meu Projeto no WhatsApp</span>
+                        <span>→</span>
+                    </button>
+                    <a href="#apps" class="px-7 py-4 rounded-full bg-white border border-hairline text-sm font-medium text-ink hover:border-ink hover:bg-pearl transition-colors text-center">
+                        Ver Apps Criados
+                    </a>
+                </div>
+
+                <!-- Atalhos de Imaginação (Abrem o configurador já pré-selecionado) -->
+                <div class="pt-4">
+                    <p class="text-xs text-zinc-400 mb-2.5">O que passa pela sua cabeça hoje? Clique para simular:</p>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="openDrawerWith('App Android')" class="px-3.5 py-1.5 rounded-full bg-white border border-hairline hover:border-ink text-xs text-zinc-700 hover:text-ink transition-colors">
+                            + Criar um App Android
+                        </button>
+                        <button onclick="openDrawerWith('PWA / Web App')" class="px-3.5 py-1.5 rounded-full bg-white border border-hairline hover:border-ink text-xs text-zinc-700 hover:text-ink transition-colors">
+                            + Sistema ou PWA
+                        </button>
+                        <button onclick="openDrawerWith('Jogo em Unity')" class="px-3.5 py-1.5 rounded-full bg-white border border-hairline hover:border-ink text-xs text-zinc-700 hover:text-ink transition-colors">
+                            + Jogo em Unity
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coluna Direita: Logo Grande e Imponente -->
+            <div id="logo-stage" class="lg:col-span-6 hero-logo-enter">
+                <div id="logo-card" class="relative rounded-[34px] bg-white border border-hairline p-5 sm:p-7 shadow-[0_30px_80px_-25px_rgba(15,17,21,0.14)]">
+                    <!-- Topo da Moldura -->
+                    <div class="flex items-center justify-between text-[11px] font-mono text-zinc-400 mb-4 px-1">
+                        <span class="uppercase tracking-widest">Zenith Interactive</span>
+                        <span class="inline-flex items-center gap-1.5 text-emerald-600 font-medium">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                            Play Store Publisher
+                        </span>
+                    </div>
+
+                    <!-- Logo Monumental -->
+                    <div class="relative aspect-square w-full rounded-[24px] overflow-hidden bg-pearl border border-hairline flex items-center justify-center">
+                        <img
+                            src="https://mcmghgvdbzzzvmmowtmm.supabase.co/storage/v1/object/public/zntcloud/Gemini_Generated_Image_5chedn5chedn5che.jpeg"
+                            alt="Logo Zenith Interactive"
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x800/0F1115/FFFFFF?text=ZENITH+INTERACTIVE';"
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+
+                    <!-- Selos de Confiança abaixo da Logo -->
+                    <div class="mt-4 pt-3 border-t border-hairline grid grid-cols-3 gap-2 text-center">
+                        <div class="py-1">
+                            <p class="text-xs font-semibold text-ink">Case Subway</p>
+                            <p class="text-[10px] text-zinc-400">Sistemas em uso</p>
+                        </div>
+                        <div class="py-1 border-x border-hairline">
+                            <p class="text-xs font-semibold text-ink">App True</p>
+                            <p class="text-[10px] text-zinc-400">Na Play Store</p>
+                        </div>
+                        <div class="py-1">
+                            <p class="text-xs font-semibold text-ink">Belo Horizonte</p>
+                            <p class="text-[10px] text-zinc-400">Atendimento direto</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO PLATAFORMAS (ANDROID, PWA, UNITY, PLAY STORE) ==================== -->
+    <section id="plataformas" class="py-16 sm:py-20 px-5 sm:px-8 border-b border-hairline bg-pearl/70">
+        <div class="max-w-7xl mx-auto">
+            <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-zinc-400">Tecnologia & Alcance</span>
+                    <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink mt-1.5">
+                        A tecnologia certa para o tamanho do seu sonho.
+                    </h2>
+                </div>
+                <p class="text-sm text-zinc-500 max-w-md">
+                    Não sabe qual plataforma escolher? A gente te orienta sem termos complicados para investir no que traz mais retorno.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Android -->
+                <div onclick="openDrawerWith('App Android')" class="reveal cursor-pointer group p-6 rounded-2xl bg-white border border-hairline hover:border-ink transition-all duration-300 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-700 group-hover:bg-ink group-hover:text-white group-hover:border-ink transition-colors duration-300">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M17.523 15.3414C17.523 14.7903 17.0757 14.343 16.5246 14.343C15.9735 14.343 15.5262 14.7903 15.5262 15.3414C15.5262 15.8925 15.9735 16.3398 16.5246 16.3398C17.0757 16.3398 17.523 15.8925 17.523 15.3414ZM8.4754 15.3414C8.4754 14.7903 8.0281 14.343 7.477 14.343C6.9259 14.343 6.4786 14.7903 6.4786 15.3414C6.4786 15.8925 6.9259 16.3398 7.477 16.3398C8.0281 16.3398 8.4754 15.8925 8.4754 15.3414ZM17.903 10.674L19.654 7.641C19.754 7.468 19.695 7.246 19.521 7.146C19.348 7.046 19.126 7.105 19.026 7.279L17.253 10.35C15.69 9.638 13.904 9.24 12 9.24C10.096 9.24 8.31 9.638 6.747 10.35L4.974 7.279C4.874 7.105 4.652 7.046 4.479 7.146C4.305 7.246 4.246 7.468 4.346 7.641L6.097 10.674C3.09 12.309 1.074 15.385 0.999 19H23.001C22.926 15.385 20.91 12.309 17.903 10.674Z"/>
+                            </svg>
+                        </div>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-zinc-400">Mobile</span>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-semibold text-ink">Aplicativos Android</h3>
+                        <p class="text-xs text-zinc-500 mt-1.5 leading-relaxed">Apps fluidos no bolso do seu cliente, prontos para crescer com o seu negócio.</p>
+                    </div>
+                </div>
+
+                <!-- PWA -->
+                <div onclick="openDrawerWith('PWA / Web App')" class="reveal cursor-pointer group p-6 rounded-2xl bg-white border border-hairline hover:border-ink transition-all duration-300 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 group-hover:bg-ink group-hover:text-white group-hover:border-ink transition-colors duration-300">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-zinc-400">Web App</span>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-semibold text-ink">PWAs & Sistemas Web</h3>
+                        <p class="text-xs text-zinc-500 mt-1.5 leading-relaxed">Funciona no celular e no computador, instala direto pelo link e carrega na hora.</p>
+                    </div>
+                </div>
+
+                <!-- Unity -->
+                <div onclick="openDrawerWith('Jogo em Unity')" class="reveal cursor-pointer group p-6 rounded-2xl bg-white border border-hairline hover:border-ink transition-all duration-300 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-violet-50 border border-violet-100 flex items-center justify-center text-violet-600 group-hover:bg-ink group-hover:text-white group-hover:border-ink transition-colors duration-300">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20.6 7.5L13.2 3.2c-.7-.4-1.7-.4-2.4 0L3.4 7.5C2.7 7.9 2.2 8.7 2.2 9.6v8.5c0 .9.5 1.7 1.2 2.1l7.4 4.3c.7.4 1.7.4 2.4 0l7.4-4.3c.7-.4 1.2-1.2 1.2-2.1V9.6c0-.9-.5-1.7-1.2-2.1zm-8.6-2.2l5.2 3-5.2 3-5.2-3 5.2-3zm-6.4 5.1l5.2 3v6l-5.2-3v-6zm12.8 6l-5.2 3v-6l5.2-3v6z"/>
+                            </svg>
+                        </div>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-zinc-400">Game Dev</span>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-semibold text-ink">Jogos em Unity 2D / 3D</h3>
+                        <p class="text-xs text-zinc-500 mt-1.5 leading-relaxed">Jogos interativos, gamificação para marcas e experiências imersivas de alta performance.</p>
+                    </div>
+                </div>
+
+                <!-- Google Play Store (True) -->
+                <a href="https://play.google.com/store/apps/details?id=com.aistudio.orionsocial.app" target="_blank" rel="noopener noreferrer" class="reveal group p-6 rounded-2xl bg-ink text-white border border-ink hover:bg-zinc-900 transition-all duration-300 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-white">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M3.609 1.814L13.792 12 3.61 22.186a1.52 1.52 0 0 1-.61-1.22V3.034c0-.5.24-.94.609-1.22zm11.24 11.24l2.747 2.747-10.72 6.085 7.973-8.832zm3.896-1.99c.66.374.66 1.498 0 1.872l-1.91 1.084-2.99-2.99 2.99-2.99 1.91 1.024zM6.876 2.114l10.72 6.085-2.747 2.747-7.973-8.832z"/>
+                            </svg>
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-mono">Ao Vivo ↗</span>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-semibold text-white">Google Play Store</h3>
+                        <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Cuidamos de toda a publicação. Veja o <strong class="text-white font-medium">True</strong>, nosso app oficial na loja.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== NOVO LAYOUT DOS NOSSOS APPS & PROJETOS ==================== -->
+    <section id="apps" class="py-24 sm:py-32 px-5 sm:px-8 border-b border-hairline bg-white">
+        <div class="max-w-7xl mx-auto">
+
+            <!-- Cabeçalho + Filtros -->
+            <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-zinc-400">Vitrine de Produtos</span>
+                    <h2 class="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-ink mt-2">
+                        Nossos apps e sistemas em ação.
+                    </h2>
+                    <p class="text-sm sm:text-base text-zinc-500 mt-3 max-w-xl">
+                        Explore produtos reais que já tiramos do papel — clique em qualquer projeto para testar online ou se inspirar para o seu.
+                    </p>
+                </div>
+
+                <!-- Filtros Interativos -->
+                <div class="flex flex-wrap items-center gap-2" id="project-filters">
+                    <button type="button" onclick="filterProjects('all', this)" class="filter-pill active px-4 py-2 rounded-full text-xs font-medium bg-ink text-white border border-ink transition-colors">
+                        Todos (8)
+                    </button>
+                    <button type="button" onclick="filterProjects('live', this)" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-white text-zinc-600 border border-hairline hover:border-ink transition-colors">
+                        Online & Play Store
+                    </button>
+                    <button type="button" onclick="filterProjects('enterprise', this)" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-white text-zinc-600 border border-hairline hover:border-ink transition-colors">
+                        Cases Comerciais
+                    </button>
+                    <button type="button" onclick="filterProjects('building', this)" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-white text-zinc-600 border border-hairline hover:border-ink transition-colors">
+                        Em Evolução
+                    </button>
+                </div>
+            </div>
+
+            <!-- 1. DESTAQUE PRINCIPAL (APP TRUE NA GOOGLE PLAY STORE) -->
+            <div data-category="live" class="project-item reveal mb-10">
+                <div class="rounded-[32px] bg-ink text-white p-7 sm:p-10 lg:p-12 border border-ink shadow-xl shadow-ink/10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center overflow-hidden relative">
+                    <div class="lg:col-span-7 space-y-5 relative z-10">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 status-live"></span>
+                            <span>APP OFICIAL NA GOOGLE PLAY STORE</span>
+                        </div>
+                        <h3 class="text-3xl sm:text-4xl font-semibold tracking-tight">True</h3>
+                        <p class="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-xl">
+                            Nosso aplicativo Android desenvolvido, aprovado e publicado oficialmente na Google Play Store. Uma prova prática de que cuidamos do seu projeto desde a primeira tela até a mão do usuário final.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <a href="https://play.google.com/store/apps/details?id=com.aistudio.orionsocial.app" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-full bg-white text-ink text-xs sm:text-sm font-semibold hover:bg-zinc-100 transition-colors inline-flex items-center gap-2.5">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M3.609 1.814L13.792 12 3.61 22.186a1.52 1.52 0 0 1-.61-1.22V3.034c0-.5.24-.94.609-1.22zm11.24 11.24l2.747 2.747-10.72 6.085 7.973-8.832zm3.896-1.99c.66.374.66 1.498 0 1.872l-1.91 1.084-2.99-2.99 2.99-2.99 1.91 1.024zM6.876 2.114l10.72 6.085-2.747 2.747-7.973-8.832z"/>
+                                </svg>
+                                <span>Baixar True na Play Store</span>
+                            </a>
+                            <button onclick="openDrawerWith('App Android')" class="px-6 py-3.5 rounded-full bg-white/10 border border-white/15 text-white text-xs sm:text-sm font-medium hover:bg-white/20 transition-colors">
+                                Quero publicar um App assim
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Miniatura Estilizada de Smartphone -->
+                    <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                        <div class="w-full max-w-[290px] rounded-[28px] bg-white/[0.06] border border-white/15 p-5 backdrop-blur-sm">
+                            <div class="flex items-center justify-between text-[10px] font-mono text-zinc-400 mb-5">
+                                <span>ANDROID APP</span>
+                                <span class="text-emerald-300">VERIFICADO ✓</span>
+                            </div>
+                            <div class="flex items-center gap-4 mb-5">
+                                <div class="w-14 h-14 rounded-2xl bg-white text-ink font-bold text-xl flex items-center justify-center shadow-md">
+                                    T
+                                </div>
+                                <div>
+                                    <p class="text-lg font-semibold text-white">True</p>
+                                    <p class="text-xs text-zinc-400">Zenith Interactive • Mobile</p>
+                                </div>
+                            </div>
+                            <div class="space-y-2.5">
+                                <div class="h-2.5 w-3/4 rounded-full bg-white/15"></div>
+                                <div class="h-2.5 w-full rounded-full bg-white/10"></div>
+                                <div class="h-2.5 w-2/3 rounded-full bg-white/10"></div>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-zinc-300">
+                                <span>Play Console Ready</span>
+                                <span class="text-emerald-300">Instalável</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. NOVA GALERIA DE CARDS COM VISUAL DE INTERFACE (2 COLUNAS) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projects-grid">
+
+                <!-- Projeto 1: Nebula (Case Subway) -->
+                <a href="https://orionprototyp.web.app/nebula.html" target="_blank" rel="noopener noreferrer" data-category="live enterprise" class="project-item project-card reveal group rounded-[28px] border border-hairline bg-white overflow-hidden flex flex-col justify-between">
+                    <!-- Preview Visual Minimalista -->
+                    <div class="p-6 pb-0 bg-gradient-to-b from-pearl to-white border-b border-hairline/70">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-medium text-emerald-700">Case Subway</span>
+                            <span class="text-xs font-mono text-zinc-400 group-hover:text-ink transition-colors">Abrir projeto ↗</span>
+                        </div>
+                        <div class="rounded-t-2xl bg-white border border-b-0 border-hairline p-4 shadow-xs">
+                            <div class="flex items-center gap-1.5 mb-3">
+                                <span class="w-2 h-2 rounded-full bg-zinc-200"></span>
+                                <span class="w-2 h-2 rounded-full bg-zinc-200"></span>
+                                <span class="w-2 h-2 rounded-full bg-zinc-200"></span>
+                                <span class="ml-2 text-[10px] font-mono text-zinc-400">nebula // estoque inteligente</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <div class="p-2.5 rounded-xl bg-pearl border border-hairline">
+                                    <p class="text-[10px] text-zinc-400">Insumos</p>
+                                    <p class="text-sm font-semibold text-ink mt-0.5">98.4%</p>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-pearl border border-hairline">
+                                    <p class="text-[10px] text-zinc-400">Alertas</p>
+                                    <p class="text-sm font-semibold text-emerald-600 mt-0.5">Em dia</p>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-pearl border border-hairline">
+                                    <p class="text-[10px] text-zinc-400">Unidade</p>
+                                    <p class="text-sm font-semibold text-ink mt-0.5">Subway</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Conteúdo -->
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-semibold text-ink group-hover:translate-x-0.5 transition-transform">Nebula</h3>
+                            <p class="text-sm text-zinc-500 mt-2 leading-relaxed">
+                                Sistema de controle de estoque inteligente, implementado com sucesso na franquia <strong class="text-ink font-medium">Subway</strong> para reduzir perdas e agilizar a operação diária.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-hairline flex items-center justify-between">
+                            <div class="flex gap-2">
+                                <span class="px-2.5 py-1 rounded-md bg-pearl text-[11px] font-mono text-zinc-600">Enterprise</span>
+                                <span class="px-2.5 py-1 rounded-md bg-pearl text-[11px] font-mono text-zinc-600">Web App</span>
+                            </div>
+                            <span class="text-xs font-medium text-ink">Testar online →</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Projeto 2: Cardápio Digital (Case Subway Eunápolis) -->
+                <a href="https://atenscloud.web.app/pedido.html" target="_blank" rel="noopener noreferrer" data-category="live enterprise" class="project-item project-card reveal group rounded-[28px] border border-hairline bg-white overflow-hidden flex flex-col justify-between">
+                    <div class="p-6 pb-0 bg-gradient-to-b from-zinc-900 to-zinc-800 text-white border-b border-zinc-800">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium text-emerald-300">Subway Eunápolis</span>
+                            <span class="text-xs font-mono text-zinc-400 group-hover:text-white transition-colors">Abrir projeto ↗</span>
+                        </div>
+                        <div class="rounded-t-2xl bg-white/[0.06] border border-b-0 border-white/15 p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[10px] font-mono text-zinc-400">TOTEM & AUTOATENDIMENTO</span>
+                                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-mono">UX/UI Oficial</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium text-white">Pedido rápido em poucos toques</p>
+                                    <p class="text-[11px] text-zinc-400">Material visual oficial da marca</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-semibold text-ink group-hover:translate-x-0.5 transition-transform">Cardápio Digital</h3>
+                            <p class="text-sm text-zinc-500 mt-2 leading-relaxed">
+                                Solução completa de autoatendimento e design de interface para pedidos rápidos, aplicada no case de sucesso <strong class="text-ink font-medium">Subway Eunápolis</strong>.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-hairline flex items-center justify-between">
+                            <div class="flex gap-2">
+                                <span class="px-2.5 py-1 rounded-md bg-pearl text-[11px] font-mono text-zinc-600">UX/UI</span>
+                                <span class="px-2.5 py-1 rounded-md bg-pearl text-[11px] font-mono text-zinc-600">Totem</span>
+                            </div>
+                            <span class="text-xs font-medium text-ink">Testar online →</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Projeto 3: Chettgram -->
+                <a href="https://chettgram.web.app/index.html" target="_blank" rel="noopener noreferrer" data-category="live" class="project-item project-card reveal group rounded-[28px] border border-hairline bg-white overflow-hidden flex flex-col justify-between">
+                    <div class="p-6 pb-0 bg-gradient-to-b from-blue-50/70 to-white border-b border-hairline/70">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[11px] font-medium text-blue-700">Rede Social</span>
+                            <span class="text-xs font-mono text-zinc-400 group-hover:text-ink transition-colors">Abrir projeto ↗</span>
+                        </div>
+                        <div class="rounded-t-2xl bg-white border border-b-0 border-hairline p-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-semibold">CG</div>
+                                <div class="flex-1 space-y-1.5">
+                                    <div class="h-2 w-28 rounded-full bg-zinc-200"></div>
+                                    <div class="h-2 w-44 rounded-full bg-zinc-100"></div>
+                                </div>
+                                <span class="text-[10px] font-mono text-blue-600">Online</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-semibold text-ink group-hover:translate-x-0.5 transition-transform">Chettgram</h3>
+                            <p class="text-sm text-zinc-500 mt-2 leading-relaxed">
+                                Rede social proprietária totalmente online e escalável, construída para comunidades conectadas em tempo real.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-hairline flex items-center justify-between">
+                            <div class="flex gap-2">
+                                <span class="px-2.5 py-1 rounded-md bg-pearl text-[11px] font-mono text-zinc-600">Social</span>
+                                <span class="px-2.5 py-1 rounded-md bg-pearl text-[11px] font-mono text-zinc-600">Tempo Real</span>
+                            </div>
+                            <span class="text-xs font-medium text-ink">Acessar →</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Projeto 4: Routesmart -->
+                <a href="https://brprojekts.web.app/" target="_blank" rel="noopener noreferrer" data-category="live enterprise" class="project-item project-card reveal group rounded-[28px] border border-hairline bg-white overflow-hidden flex flex-col justify-between">
+                    <div class="p-6 pb-0 bg-gradient-to-b from-orange-50/70 to-white border-b border-hairline/70">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-[11px] font-medium text-orange-700">Viagens & Reservas</span>
+                            <span class="text-xs font-mono text-zinc-400 group-hover:text-ink transition-colors">Abrir projeto ↗</span>
+                        </div>
+                        <div class="rounded-t-2xl bg-white border border-b-0 border-hairline p-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-[10px] font-mono text-zinc-400">ROTA INTELIGENTE</p>
+                                    <p class="text-sm font-semibold text-ink mt-0.5">BH → Destinos</p>
+                                </div>
+                                <div class="w-9 h-9 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-semibold text-ink group-hover:translate-x-0.5 transition-transform">Routesmart</h3>
+                            <p class="text-sm text-zinc-500 mt-2 leading-relaxed">
+                                Plataforma de inteligência em viagens e reservas com navegação intuitiva e foco em conversão.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-hairline flex items-center justify-between">
+                            <div class="flex gap-2">
+                                <span class="px-2.5 py-1 rounded-md bg-pearl text-[11px] font-mono text-zinc-600">Turismo</span>
+                                <span class="px-2.5 py-1 rounded-md bg-pearl text-[11px] font-mono text-zinc-600">Web App</span>
+                            </div>
+                            <span class="text-xs font-medium text-ink">Acessar →</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Projeto 5: Caf (Delivery Multi-lojas) -->
+                <a href="https://caf-compras-online.web.app/" target="_blank" rel="noopener noreferrer" data-category="live enterprise" class="project-item project-card reveal group rounded-[28px] border border-hairline bg-white overflow-hidden flex flex-col justify-between">
+                    <div class="p-6 pb-0 bg-gradient-to-b from-rose-50/70 to-white border-b border-hairline/70">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-[11px] font-medium text-rose-700">Delivery Multi-lojas</span>
+                            <span class="text-xs font-mono text-zinc-400 group-hover:text-ink transition-colors">Abrir projeto ↗</span>
+                        </div>
+                        <div class="rounded-t-2xl bg-white border border-b-0 border-hairline p-4">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-semibold text-ink">Compras Online</p>
+                                        <p class="text-[10px] font-mono text-zinc-400">Multi-estabelecimentos</p>
+                                    </div>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 text-[10px] font-mono">PWA</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-semibold text-ink group-hover:translate-x-0.5 transition-transform">Caf</h3>
+                            <p class="text-sm text-zinc-500 mt-2 leading-relaxed">
+                                Delivery proprietário multi-lojas estilo iFood — ideal para negócios e cidades que querem operar com marca própria.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-hairline flex items-center justify-between">
+                            <div class="flex gap-2">
+                                <span class="px-2.5 py-1 rounded-md bg-pearl text-[11px] font-mono text-zinc-600">E-commerce</span>
+                                <span class="px-2.5 py-1 rounded-md bg-pearl text-[11px] font-mono text-zinc-600">Delivery</span>
+                            </div>
+                            <span class="text-xs font-medium text-ink">Acessar →</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Projeto 6 & 7: 11freela e Quantum (Em Evolução) -->
+                <div data-category="building" class="project-item reveal grid grid-cols-1 gap-6">
+                    <!-- 11freela -->
+                    <article onclick="openCaseModal(0)" class="project-card cursor-pointer rounded-[28px] border border-hairline bg-pearl/60 hover:bg-white p-6 sm:p-7 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0" />
+                                    </svg>
+                                </div>
+                                <h3 class="text-xl font-semibold text-ink">11freela</h3>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-[10px] font-mono text-amber-700">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 status-live"></span>
+                                Em Produção / Manutenção
+                            </span>
+                        </div>
+                        <p class="text-sm text-zinc-500 mt-3 leading-relaxed">
+                            Marketplace de serviços conectando freelancers a clientes com fluxo simples de contratação.
+                        </p>
+                        <div class="mt-4 text-xs font-medium text-ink">Ver detalhes do projeto →</div>
+                    </article>
+
+                    <!-- Quantum -->
+                    <article onclick="openCaseModal(1)" class="project-card cursor-pointer rounded-[28px] border border-hairline bg-pearl/60 hover:bg-white p-6 sm:p-7 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-violet-50 border border-violet-200 text-violet-600 flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582" />
+                                    </svg>
+                                </div>
+                                <h3 class="text-xl font-semibold text-ink">Quantum</h3>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-violet-100/80 border border-violet-200 text-[10px] font-mono text-violet-700">
+                                Em Desenvolvimento
+                            </span>
+                        </div>
+                        <p class="text-sm text-zinc-500 mt-3 leading-relaxed">
+                            App Micro SAAS e ERP completo criado para descomplicar a gestão de pequenas empresas.
+                        </p>
+                        <div class="mt-4 text-xs font-medium text-ink">Ver detalhes do projeto →</div>
+                    </article>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO: CONFORTO PARA IMAGINAR SUA IDEIA ==================== -->
+    <section id="processo" class="py-24 sm:py-32 px-5 sm:px-8 border-b border-hairline bg-pearl/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="reveal max-w-2xl mb-14">
+                <span class="text-xs font-mono uppercase tracking-widest text-zinc-400">Sem burocracia, sem sustos</span>
+                <h2 class="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-ink mt-2">
+                    Como tiramos a sua ideia da cabeça e colocamos no ar.
+                </h2>
+                <p class="text-sm sm:text-base text-zinc-500 mt-3 leading-relaxed">
+                    Sabemos que começar um aplicativo ou sistema pode parecer complexo. Por isso conduzimos tudo em etapas claras, leves e transparentes.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Passo 1 -->
+                <div class="reveal p-8 rounded-3xl bg-white border border-hairline flex flex-col justify-between">
+                    <div>
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-pearl border border-hairline text-xs font-mono font-semibold text-ink mb-6">01</span>
+                        <h3 class="text-xl font-semibold text-ink">Conversa leve & desenho</h3>
+                        <p class="text-sm text-zinc-500 mt-3 leading-relaxed">
+                            Você nos conta o que imagina — mesmo que seja só um áudio ou rascunho. A gente organiza as ideias, sugere melhorias e define o escopo ideal.
+                        </p>
+                    </div>
+                    <p class="mt-6 pt-4 border-t border-hairline text-xs font-mono text-zinc-400">Você aprova antes de começar</p>
+                </div>
+
+                <!-- Passo 2 -->
+                <div class="reveal p-8 rounded-3xl bg-white border border-hairline flex flex-col justify-between">
+                    <div>
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-pearl border border-hairline text-xs font-mono font-semibold text-ink mb-6">02</span>
+                        <h3 class="text-xl font-semibold text-ink">Construção visível</h3>
+                        <p class="text-sm text-zinc-500 mt-3 leading-relaxed">
+                            Nada de desaparecer por meses. Você acompanha a evolução das telas e testa o seu app ou sistema em tempo real direto no seu celular.
+                        </p>
+                    </div>
+                    <p class="mt-6 pt-4 border-t border-hairline text-xs font-mono text-zinc-400">Feedback direto no WhatsApp</p>
+                </div>
+
+                <!-- Passo 3 -->
+                <div class="reveal p-8 rounded-3xl bg-white border border-hairline flex flex-col justify-between">
+                    <div>
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-ink text-xs font-mono font-semibold text-white mb-6">03</span>
+                        <h3 class="text-xl font-semibold text-ink">Publicação & suporte</h3>
+                        <p class="text-sm text-zinc-500 mt-3 leading-relaxed">
+                            Entregamos pronto para rodar — seja na web ou publicado na Google Play Store — e continuamos ao seu lado para evoluir o produto.
+                        </p>
+                    </div>
+                    <p class="mt-6 pt-4 border-t border-hairline text-xs font-mono text-emerald-600">Pronto para seus clientes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO INTERATIVA: IMAGINE & COMECE AGORA ==================== -->
+    <section id="imaginar" class="py-24 sm:py-32 px-5 sm:px-8 bg-white">
+        <div class="max-w-5xl mx-auto reveal">
+            <div class="rounded-[36px] bg-pearl border border-hairline p-8 sm:p-14 text-center">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-hairline text-xs font-medium text-zinc-600 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 status-live"></span>
+                    Resposta rápida direto com a equipe em BH
+                </span>
+
+                <h2 class="text-3xl sm:text-5xl font-semibold tracking-[-0.035em] text-ink max-w-2xl mx-auto leading-[1.08]">
+                    Pronto para ver a sua ideia ganhar forma?
+                </h2>
+
+                <p class="text-sm sm:text-base text-zinc-500 mt-4 max-w-xl mx-auto leading-relaxed">
+                    Monte sua solicitação em menos de 1 minuto no nosso painel interativo. A mensagem já vai organizada para o nosso WhatsApp, sem compromisso.
+                </p>
+
+                <!-- Botões de Ação -->
+                <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button onclick="openDrawer()" class="w-full sm:w-auto px-8 py-4 rounded-full bg-ink text-white text-sm font-medium hover:bg-zinc-800 transition-all shadow-lg shadow-ink/10 flex items-center justify-center gap-2.5">
+                        <span>Abrir Configurador de Projeto</span>
+                        <span>→</span>
+                    </button>
+                    <button onclick="openDrawerWith('Publicação Play Store')" class="w-full sm:w-auto px-7 py-4 rounded-full bg-white border border-hairline text-sm font-medium text-ink hover:border-ink transition-colors">
+                        Quero lançar na Play Store
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER MINIMALISTA ==================== -->
+    <footer class="border-t border-hairline py-8 px-5 sm:px-8 bg-white">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+            <div class="flex items-center gap-3">
+                <img
+                    src="https://mcmghgvdbzzzvmmowtmm.supabase.co/storage/v1/object/public/zntcloud/Gemini_Generated_Image_5chedn5chedn5che.jpeg"
+                    alt="Zenith Interactive"
+                    onerror="this.onerror=null; this.src='https://placehold.co/48x48/0F1115/FFFFFF?text=Z';"
+                    class="w-6 h-6 rounded-md object-cover border border-hairline"
+                >
+                <span class="font-semibold text-ink uppercase tracking-tight">Zenith Interactive</span>
+                <span class="text-zinc-300">/</span>
+                <span>Belo Horizonte, MG — © 2026</span>
+            </div>
+            <div class="flex items-center gap-6 font-medium text-xs">
+                <a href="#apps" class="hover:text-ink transition-colors">Nossos Apps</a>
+                <a href="#plataformas" class="hover:text-ink transition-colors">Plataformas</a>
+                <a href="#processo" class="hover:text-ink transition-colors">Como Funciona</a>
+                <button onclick="openDrawer()" class="text-ink underline underline-offset-4 hover:text-zinc-600 transition-colors">WhatsApp</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== PAINEL INTERATIVO CONFIGURADOR -> WHATSAPP ==================== -->
+    <div id="contact-drawer" class="drawer-backdrop fixed inset-0 z-50 bg-ink/40 backdrop-blur-xs flex justify-end">
+        <div class="drawer-panel w-full max-w-lg bg-white h-full border-l border-hairline p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
+            <div>
+                <!-- Cabeçalho do Painel -->
+                <div class="flex items-center justify-between pb-5 border-b border-hairline">
+                    <div>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-emerald-600">Atendimento Direto • BH</span>
+                        <h3 class="text-xl font-semibold text-ink mt-1">Desenhe sua Solicitação</h3>
+                    </div>
+                    <button onclick="closeDrawer()" aria-label="Fechar painel" class="w-9 h-9 rounded-full border border-hairline flex items-center justify-center text-zinc-500 hover:text-ink hover:border-ink transition-colors">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Formulário Interativo de Características -->
+                <form id="whatsapp-config-form" class="mt-6 space-y-6" novalidate>
+
+                    <!-- 1. Plataformas -->
+                    <div>
+                        <label class="block text-xs font-medium text-ink mb-2.5">
+                            1. O que você imagina criar? <span class="text-zinc-400 font-normal">(pode marcar mais de um)</span>
+                        </label>
+                        <div class="flex flex-wrap gap-2" id="cfg-platforms">
+                            <button type="button" data-val="App Android" onclick="toggleMultiChip('platforms', 'App Android', this)" class="chip-btn active px-3.5 py-2 rounded-full border border-hairline text-xs font-medium bg-white text-ink">App Android</button>
+                            <button type="button" data-val="PWA / Web App" onclick="toggleMultiChip('platforms', 'PWA / Web App', this)" class="chip-btn px-3.5 py-2 rounded-full border border-hairline text-xs font-medium bg-white text-ink">PWA / Web App</button>
+                            <button type="button" data-val="Jogo em Unity" onclick="toggleMultiChip('platforms', 'Jogo em Unity', this)" class="chip-btn px-3.5 py-2 rounded-full border border-hairline text-xs font-medium bg-white text-ink">Jogo em Unity</button>
+                            <button type="button" data-val="Landing Page" onclick="toggleMultiChip('platforms', 'Landing Page', this)" class="chip-btn px-3.5 py-2 rounded-full border border-hairline text-xs font-medium bg-white text-ink">Landing Page</button>
+                            <button type="button" data-val="Publicação Play Store" onclick="toggleMultiChip('platforms', 'Publicação Play Store', this)" class="chip-btn px-3.5 py-2 rounded-full border border-hairline text-xs font-medium bg-white text-ink">Publicação Play Store</button>
+                        </div>
+                    </div>
+
+                    <!-- 2. Recursos / Características -->
+                    <div>
+                        <label class="block text-xs font-medium text-ink mb-2.5">
+                            2. Recursos interessantes para o projeto
+                        </label>
+                        <div class="flex flex-wrap gap-2" id="cfg-features">
+                            <button type="button" onclick="toggleMultiChip('features', 'Design UI/UX', this)" class="chip-btn active px-3 py-1.5 rounded-full border border-hairline text-xs bg-white text-zinc-700">Design UI/UX</button>
+                            <button type="button" onclick="toggleMultiChip('features', 'Animações Fluidas', this)" class="chip-btn px-3 py-1.5 rounded-full border border-hairline text-xs bg-white text-zinc-700">Animações Fluidas</button>
+                            <button type="button" onclick="toggleMultiChip('features', 'Login & Banco de Dados', this)" class="chip-btn px-3 py-1.5 rounded-full border border-hairline text-xs bg-white text-zinc-700">Login & Banco</button>
+                            <button type="button" onclick="toggleMultiChip('features', 'Painel Admin', this)" class="chip-btn px-3 py-1.5 rounded-full border border-hairline text-xs bg-white text-zinc-700">Painel Admin</button>
+                            <button type="button" onclick="toggleMultiChip('features', 'Modo Offline', this)" class="chip-btn px-3 py-1.5 rounded-full border border-hairline text-xs bg-white text-zinc-700">Modo Offline</button>
+                            <button type="button" onclick="toggleMultiChip('features', 'Pagamentos / Delivery', this)" class="chip-btn px-3 py-1.5 rounded-full border border-hairline text-xs bg-white text-zinc-700">Pagamentos / Delivery</button>
+                        </div>
+                    </div>
+
+                    <!-- 3. Momento & Prazo -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-ink mb-2">
+                                3. Momento da ideia
+                            </label>
+                            <div class="flex flex-wrap gap-1.5" id="cfg-stage">
+                                <button type="button" onclick="selectSingleChip('stage', 'Ideia do zero', this)" class="chip-btn active px-3 py-1.5 rounded-lg border border-hairline text-xs bg-white text-zinc-700">Do zero</button>
+                                <button type="button" onclick="selectSingleChip('stage', 'Já tenho protótipo', this)" class="chip-btn px-3 py-1.5 rounded-lg border border-hairline text-xs bg-white text-zinc-700">Protótipo</button>
+                                <button type="button" onclick="selectSingleChip('stage', 'Evolução / Redesign', this)" class="chip-btn px-3 py-1.5 rounded-lg border border-hairline text-xs bg-white text-zinc-700">Evolução</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-ink mb-2">
+                                4. Prazo ideal
+                            </label>
+                            <div class="flex flex-wrap gap-1.5" id="cfg-timeline">
+                                <button type="button" onclick="selectSingleChip('timeline', 'Urgente', this)" class="chip-btn px-3 py-1.5 rounded-lg border border-hairline text-xs bg-white text-zinc-700">Urgente</button>
+                                <button type="button" onclick="selectSingleChip('timeline', '1 a 2 meses', this)" class="chip-btn active px-3 py-1.5 rounded-lg border border-hairline text-xs bg-white text-zinc-700">1–2 meses</button>
+                                <button type="button" onclick="selectSingleChip('timeline', 'Sem pressa / Flexível', this)" class="chip-btn px-3 py-1.5 rounded-lg border border-hairline text-xs bg-white text-zinc-700">Flexível</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Identificação Rápida -->
+                    <div class="space-y-3 pt-2 border-t border-hairline">
+                        <input type="text" id="cfg-name" oninput="updateWhatsAppPreview()" placeholder="Seu nome ou empresa *"
+                            class="w-full px-4 py-2.5 rounded-xl bg-pearl border border-hairline text-sm text-ink placeholder-zinc-400 focus:bg-white focus:border-ink focus:outline-none transition-colors">
+                        <textarea id="cfg-notes" rows="2" oninput="updateWhatsAppPreview()" placeholder="Conte rapidinho como você imagina o projeto (opcional)"
+                            class="w-full px-4 py-2.5 rounded-xl bg-pearl border border-hairline text-sm text-ink placeholder-zinc-400 focus:bg-white focus:border-ink focus:outline-none transition-colors resize-none"></textarea>
+                    </div>
+
+                    <!-- Prévia da Mensagem Formatada -->
+                    <div class="p-3.5 rounded-2xl bg-pearl border border-hairline">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-[10px] font-mono uppercase tracking-widest text-zinc-400">Mensagem pronta para WhatsApp</span>
+                            <button type="button" onclick="copyFormattedMessage()" class="text-[11px] font-medium text-ink underline underline-offset-2">Copiar</button>
+                        </div>
+                        <pre id="wa-preview" class="text-[11px] font-mono text-zinc-600 whitespace-pre-wrap leading-relaxed max-h-28 overflow-y-auto"></pre>
+                    </div>
+
+                    <!-- Botão WhatsApp -->
+                    <button type="submit" class="w-full py-3.5 rounded-full bg-ink text-white text-sm font-medium hover:bg-zinc-800 transition-colors flex items-center justify-center gap-2.5 shadow-lg shadow-ink/10">
+                        <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.984S17.547 2 12.031 2zm5.813 14.078c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.125-4.484-5.281-4.688-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.312.625-.391.828-.391s.406.016.594.016c.188 0 .453-.078.703.531.266.641.891 2.188.969 2.344.078.156.125.344.016.547-.109.203-.156.344-.312.531-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.312.828 1.375 1.781 2.219 1.234 1.094 2.266 1.438 2.578 1.594.312.156.5.125.688-.078.188-.203.781-.922.984-1.234.203-.312.406-.266.688-.156.281.109 1.797.844 2.109 1s.516.234.594.359c.078.125.078.734-.172 1.438z"/>
+                        </svg>
+                        <span>Conversar no WhatsApp Agora</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL DE DETALHES (11FREELA / QUANTUM) ==================== -->
+    <div id="case-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/40 backdrop-blur-xs">
+        <div class="w-full max-w-lg rounded-3xl bg-white border border-hairline p-7 sm:p-9 shadow-2xl">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <span id="cm-tag" class="text-[11px] font-mono uppercase tracking-widest text-zinc-400">TAG</span>
+                    <h3 id="cm-title" class="text-2xl font-semibold tracking-tight text-ink mt-2">Título</h3>
+                </div>
+                <button onclick="closeCaseModal()" aria-label="Fechar" class="w-9 h-9 rounded-full border border-hairline flex items-center justify-center text-zinc-500 hover:text-ink transition-colors">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <p id="cm-desc" class="text-sm text-zinc-600 leading-relaxed mt-5"></p>
+            <div class="mt-6 p-4 rounded-2xl bg-pearl border border-hairline">
+                <p class="text-[10px] font-mono uppercase tracking-widest text-zinc-400">Status Atual</p>
+                <p id="cm-result" class="text-sm font-medium text-ink mt-1"></p>
+            </div>
+            <div class="mt-7 flex items-center justify-end gap-3">
+                <button onclick="closeCaseModal()" class="px-5 py-2.5 rounded-full border border-hairline text-xs font-medium text-zinc-600 hover:text-ink">Fechar</button>
+                <button onclick="closeCaseModal(); openDrawer()" class="px-6 py-2.5 rounded-full bg-ink text-white text-xs font-medium hover:bg-zinc-800">Quero algo parecido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST FEEDBACK ==================== -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== INTERATIVIDADE & ANIMAÇÕES ==================== -->
+    <script>
+        // Número oficial do WhatsApp da Zenith Interactive (DDD 31 - Belo Horizonte, MG)
+        const WHATSAPP_NUMBER = '5531995663380';
+
+        // Estado do Configurador Interativo de Projeto
+        const projectConfig = {
+            platforms: ['App Android'],
+            features: ['Design UI/UX'],
+            stage: 'Ideia do zero',
+            timeline: '1 a 2 meses'
+        };
+
+        const cases = [
+            {
+                tag: 'Marketplace • Em Produção & Manutenção',
+                title: '11freela',
+                desc: 'Marketplace de serviços projetado para conectar freelancers a clientes com fluxo simples de contratação, perfil profissional e gestão de pedidos.',
+                result: 'Em ambiente de produção e passando por ciclo ativo de manutenção e melhorias contínuas.'
+            },
+            {
+                tag: 'Micro SAAS / ERP • Em Desenvolvimento',
+                title: 'Quantum',
+                desc: 'Aplicação Micro SAAS e ERP completo voltado para a gestão operacional e financeira de pequenas empresas, unindo simplicidade e controle.',
+                result: 'Em desenvolvimento ativo pela equipe da Zenith Interactive.'
+            }
+        ];
+
+        // 1. Barra de progresso de leitura + Relógio de Belo Horizonte
+        window.addEventListener('scroll', () => {
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? window.scrollY / docHeight : 0;
+            const bar = document.getElementById('scroll-progress');
+            if (bar) bar.style.transform = `scaleX(${progress})`;
+        }, { passive: true });
+
+        function updateClock() {
+            try {
+                const now = new Date();
+                const time = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+                const el = document.getElementById('studio-clock');
+                if (el) el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> BH — ${time}`;
+            } catch (e) {}
+        }
+        updateClock();
+        setInterval(updateClock, 15000);
+
+        // 2. Efeito sutil 3D (Tilt) na Logo Monumental
+        const stage = document.getElementById('logo-stage');
+        const card = document.getElementById('logo-card');
+        if (stage && card && window.matchMedia('(pointer: fine)').matches) {
+            stage.addEventListener('mousemove', (e) => {
+                const rect = stage.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                card.style.transform = `perspective(1000px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) scale(1.01)`;
+            });
+            stage.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1)';
+            });
+        }
+
+        // 3. Scroll Reveal
+        document.addEventListener('DOMContentLoaded', () => {
+            const revealEls = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                        }
+                    });
+                }, { threshold: 0.08 });
+                revealEls.forEach(el => observer.observe(el));
+            } else {
+                revealEls.forEach(el => el.classList.add('visible'));
+            }
+            updateWhatsAppPreview();
+        });
+
+        // 4. Filtro Interativo da Vitrine de Projetos
+        function filterProjects(category, btn) {
+            document.querySelectorAll('.filter-pill').forEach(el => {
+                el.classList.remove('active', 'bg-ink', 'text-white', 'border-ink');
+                el.classList.add('bg-white', 'text-zinc-600', 'border-hairline');
+            });
+            btn.classList.add('active', 'bg-ink', 'text-white', 'border-ink');
+            btn.classList.remove('bg-white', 'text-zinc-600', 'border-hairline');
+
+            document.querySelectorAll('.project-item').forEach(item => {
+                const cats = (item.getAttribute('data-category') || '').split(' ');
+                if (category === 'all' || cats.includes(category)) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+
+        // 5. Menu Mobile
+        function toggleMobileNav() {
+            const nav = document.getElementById('mobile-nav');
+            if (nav) nav.classList.toggle('hidden');
+        }
+
+        // 6. Drawer Interativo & Configurador WhatsApp
+        function openDrawer() {
+            updateWhatsAppPreview();
+            document.getElementById('contact-drawer').classList.add('open');
+        }
+
+        // Abre o Drawer já pré-selecionando uma plataforma específica
+        function openDrawerWith(platformName) {
+            projectConfig.platforms = [platformName];
+            const buttons = document.querySelectorAll('#cfg-platforms .chip-btn');
+            buttons.forEach(b => {
+                if (b.dataset.val === platformName) {
+                    b.classList.add('active');
+                } else {
+                    b.classList.remove('active');
+                }
+            });
+            openDrawer();
+        }
+
+        function closeDrawer() {
+            document.getElementById('contact-drawer').classList.remove('open');
+        }
+        document.getElementById('contact-drawer').addEventListener('click', (e) => {
+            if (e.target.id === 'contact-drawer') closeDrawer();
+        });
+
+        // Seleção múltipla
+        function toggleMultiChip(group, value, btn) {
+            const list = projectConfig[group];
+            const idx = list.indexOf(value);
+            if (idx > -1) {
+                if (group === 'platforms' && list.length === 1) {
+                    showToast('Selecione pelo menos uma opção de projeto.', true);
+                    return;
+                }
+                list.splice(idx, 1);
+                btn.classList.remove('active');
+            } else {
+                list.push(value);
+                btn.classList.add('active');
+            }
+            updateWhatsAppPreview();
+        }
+
+        // Seleção única
+        function selectSingleChip(group, value, btn) {
+            projectConfig[group] = value;
+            const container = btn.parentElement;
+            container.querySelectorAll('.chip-btn').forEach(el => el.classList.remove('active'));
+            btn.classList.add('active');
+            updateWhatsAppPreview();
+        }
+
+        // Monta a mensagem formatada para o WhatsApp
+        function buildWhatsAppMessage() {
+            const name = document.getElementById('cfg-name')?.value.trim() || '[Seu Nome]';
+            const notes = document.getElementById('cfg-notes')?.value.trim();
+            const platforms = projectConfig.platforms.join(', ') || 'A definir';
+            const features = projectConfig.features.length ? projectConfig.features.join(', ') : 'A definir';
+
+            let msg = `Olá, equipe *Zenith Interactive*!\n`;
+            msg += `Gostaria de conversar sobre uma ideia de projeto:\n\n`;
+            msg += `*Nome/Empresa:* ${name}\n`;
+            msg += `*O que quero criar:* ${platforms}\n`;
+            msg += `*Recursos desejados:* ${features}\n`;
+            msg += `*Momento atual:* ${projectConfig.stage}\n`;
+            msg += `*Prazo ideal:* ${projectConfig.timeline}`;
+            if (notes) {
+                msg += `\n*Sobre a ideia:* ${notes}`;
+            }
+            return msg;
+        }
+
+        function updateWhatsAppPreview() {
+            const previewEl = document.getElementById('wa-preview');
+            if (previewEl) previewEl.textContent = buildWhatsAppMessage();
+        }
+
+        // Envio para o WhatsApp
+        document.getElementById('whatsapp-config-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('cfg-name').value.trim();
+            if (!nameInput) {
+                showToast('Informe seu nome ou empresa antes de enviar.', true);
+                document.getElementById('cfg-name').focus();
+                return;
+            }
+
+            const message = buildWhatsAppMessage();
+            const encoded = encodeURIComponent(message);
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
+
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+            showToast('Abrindo o WhatsApp com sua solicitação formatada...');
+        });
+
+        // Copiar texto formatado
+        function copyFormattedMessage() {
+            const temp = document.createElement('textarea');
+            temp.value = buildWhatsAppMessage();
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast('Mensagem copiada!');
+            } catch (err) {
+                showToast('Não foi possível copiar.', true);
+            }
+            document.body.removeChild(temp);
+        }
+
+        // 7. Modal de Detalhes
+        function openCaseModal(index) {
+            const data = cases[index];
+            if (!data) return;
+            document.getElementById('cm-tag').textContent = data.tag;
+            document.getElementById('cm-title').textContent = data.title;
+            document.getElementById('cm-desc').textContent = data.desc;
+            document.getElementById('cm-result').textContent = data.result;
+            const modal = document.getElementById('case-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeCaseModal() {
+            const modal = document.getElementById('case-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        document.getElementById('case-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'case-modal') closeCaseModal();
+        });
+
+        // 8. Notificação Toast
+        function showToast(text, isError = false) {
+            const box = document.getElementById('toast-box');
+            const el = document.createElement('div');
+            const dot = isError ? 'bg-red-500' : 'bg-emerald-500';
+            el.className = 'pointer-events-auto flex items-center gap-2.5 px-5 py-3 rounded-full bg-ink text-white text-xs shadow-xl transition-all duration-300 translate-y-3 opacity-0';
+            el.innerHTML = `<span class="w-2 h-2 rounded-full ${dot}"></span><span>${text}</span>`;
+            box.appendChild(el);
+            requestAnimationFrame(() => el.classList.remove('translate-y-3', 'opacity-0'));
+            setTimeout(() => {
+                el.classList.add('translate-y-3', 'opacity-0');
+                setTimeout(() => el.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
